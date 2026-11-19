@@ -98,3 +98,94 @@ class SignLanguage:
         )
 
         return history
+
+    def predict(self, data):
+        """
+        Predict integer class labels for test images.
+        """
+
+        data = data.astype('float32') / 255.0
+        data = data.reshape(-1, 28, 28, 1)
+
+        predictions = self.model.predict(data, verbose=0)
+
+        return np.argmax(predictions, axis=1)
+
+    def visualize_data(self, data):
+        """
+        Visualize the hand gestures.
+        """
+        if data is None:
+            return
+
+        nrows, ncols = 5, 5
+        fig, axs = plt.subplots(
+            nrows, ncols,
+            figsize=(10, 10),
+            sharex=True,
+            sharey=True
+        )
+        plt.subplots_adjust(wspace=0, hspace=0)
+
+        for i in range(nrows):
+            for j in range(ncols):
+                axs[i][j].imshow(
+                    data[0][i*ncols+j].reshape(28, 28),
+                    cmap='gray'
+                )
+
+        plt.show()
+
+    def visualize_accuracy(self, history):
+        """
+        Plot training and validation accuracy.
+        """
+        if history is None:
+            return
+
+        plt.plot(history.history['accuracy'])
+        plt.plot(history.history['val_accuracy'])
+        plt.title("Accuracy")
+        plt.xlabel('epoch')
+        plt.ylabel('accuracy')
+        plt.legend(['train', 'validation'])
+        plt.show()
+
+
+# GRADING SCRIPT - DO NOT MODIFY
+
+if __name__ == "__main__":
+    train = pd.read_csv('train.csv')
+    test = pd.read_csv('test.csv')
+
+    train_labels = train['label'].values
+    test_labels = test['label'].values
+
+    train.drop('label', axis=1, inplace=True)
+    test.drop('label', axis=1, inplace=True)
+
+    num_classes = int(test_labels.max() + 1)
+    train_images, test_images = train.values, test.values
+
+    print(
+        train_images.shape,
+        train_labels.shape,
+        test_images.shape,
+        test_labels.shape
+    )
+
+if __name__ == "__main__":
+    my_model = SignLanguage()
+    my_model.prepare_data(train_images, train_labels)
+
+if __name__ == "__main__":
+    my_model.visualize_data(my_model.data["train"])
+
+if __name__ == "__main__":
+    history = my_model.train(epochs=30, verbose=1)
+    my_model.visualize_accuracy(history)
+
+if __name__ == "__main__":
+    y_pred = my_model.predict(test_images)
+    accuracy = accuracy_score(test_labels, y_pred)
+    print(accuracy)
