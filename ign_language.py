@@ -185,3 +185,7 @@ if __name__ == "__main__":
     history = my_model.train(epochs=30, verbose=1)
     my_model.visualize_accuracy(history)
 
+if __name__ == "__main__":
+    y_pred = my_model.predict(test_images)
+    accuracy = accuracy_score(test_labels, y_pred)
+    print(accuracy)
