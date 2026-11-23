@@ -10,4 +10,6 @@
 
    (4) Softmax helps the model make its final prediction by converting the outputs into probabilities that add up to 1 which allows the model to compare the probabilities for each possible letter and choose the one with the highest probability. I used `Dense(25, activation='softmax')` because the dataset uses 25 possible label values.
 
+   (5) The input image has dimensions of 100 × 100 × 1. The convolution layer uses 16 filters with a 5 × 5 kernel and a stride of 1 with no padding.
+
    
