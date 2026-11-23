@@ -22,4 +22,6 @@
 
    96 ÷ 2 = 48
 
-  
+   The max pooling output is **48 × 48 × 16**.
+
+   (6) 
