@@ -18,4 +18,8 @@
 
    The convolution output is **96 × 96 × 16** because there are 16 filters.
 
-   
+   The max pooling layer uses a 2 × 2 pool which reduces the height and width by half.
+
+   96 ÷ 2 = 48
+
+  
