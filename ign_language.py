@@ -41,7 +41,7 @@ class SignLanguage:
 
             Flatten(),
 
-            Dense(256, activation='relu'),
+            Dense(128, activation='relu'),
             Dropout(0.4),
 
             Dense(25, activation='softmax')
