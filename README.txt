@@ -24,4 +24,5 @@
 
    The max pooling output is **48 × 48 × 16**.
 
-   (6) 
+   (6) My final validation accuracy was about 100% while my test accuracy was 92.37%. The validation accuracy was higher because the validation images came from `train.csv` which contains different variations of the original hand gesture images. Some of these images are very similar to the ones the model trained on. This makes it easier for the model to recognize patterns in the validation set. The test images are separate and more unfamiliar to the model. From this I learned that testing on new data is important because a model can perform really well during training but still make mistakes on images it has never seen before.
+
