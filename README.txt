@@ -12,4 +12,6 @@
 
    (5) The input image has dimensions of 100 × 100 × 1. The convolution layer uses 16 filters with a 5 × 5 kernel and a stride of 1 with no padding.
 
+   To calculate the convolution output I subtract the kernel size from the input size and add 1.
+
    
