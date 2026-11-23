@@ -1,4 +1,3 @@
-
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -49,7 +48,7 @@ class SignLanguage:
 
         model.compile(
             optimizer='adam',
-            loss=keras.losses.categorical_crossentropy,
+            loss='categorical_crossentropy',
             metrics=['accuracy']
         )
 
@@ -125,6 +124,7 @@ class SignLanguage:
             sharex=True,
             sharey=True
         )
+
         plt.subplots_adjust(wspace=0, hspace=0)
 
         for i in range(nrows):
@@ -133,6 +133,7 @@ class SignLanguage:
                     data[0][i*ncols+j].reshape(28, 28),
                     cmap='gray'
                 )
+                axs[i][j].axis('off')
 
         plt.show()
 
