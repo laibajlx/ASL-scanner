@@ -8,4 +8,6 @@
 
    (3) ReLU and sigmoid are both activation functions that determine what information gets passed through the model. ReLU turns negative values into zero and keeps positive values as they are. Sigmoid takes any value and converts it into a number between zero and one. ReLU is often used in hidden layers because it is simpler and helps the model learn faster. In my model I used ReLU in the convolutional layers and the dense hidden layer.
 
+   (4) Softmax helps the model make its final prediction by converting the outputs into probabilities that add up to 1 which allows the model to compare the probabilities for each possible letter and choose the one with the highest probability. I used `Dense(25, activation='softmax')` because the dataset uses 25 possible label values.
+
    
