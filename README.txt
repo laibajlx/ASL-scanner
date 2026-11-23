@@ -6,4 +6,6 @@
 
    (2) Dropout randomly turns off some neurons while the model is training. This helps prevent overfitting which happens when a model becomes really good at recognizing the images it trained on but struggles with new images. By turning off some neurons the model has to learn patterns in different ways instead of relying on the same ones every time. I used `Dropout(0.3)` which means 30% of the neurons in that layer are randomly turned off during training.
 
+   (3) ReLU and sigmoid are both activation functions that determine what information gets passed through the model. ReLU turns negative values into zero and keeps positive values as they are. Sigmoid takes any value and converts it into a number between zero and one. ReLU is often used in hidden layers because it is simpler and helps the model learn faster. In my model I used ReLU in the convolutional layers and the dense hidden layer.
+
    
