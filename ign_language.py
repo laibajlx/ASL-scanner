@@ -31,13 +31,13 @@ class SignLanguage:
         model = Sequential([
             keras.Input(shape=(28, 28, 1)),
 
+            Conv2D(32, (3, 3), activation='relu', padding='same'),
+            MaxPooling2D((2, 2)),
+
             Conv2D(64, (3, 3), activation='relu', padding='same'),
             MaxPooling2D((2, 2)),
 
             Conv2D(128, (3, 3), activation='relu', padding='same'),
-            MaxPooling2D((2, 2)),
-
-            Conv2D(256, (3, 3), activation='relu', padding='same'),
 
             Flatten(),
 
