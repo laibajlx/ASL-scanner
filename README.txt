@@ -14,4 +14,8 @@
 
    To calculate the convolution output I subtract the kernel size from the input size and add 1.
 
+   100 - 5 + 1 = 96
+
+   The convolution output is **96 × 96 × 16** because there are 16 filters.
+
    
