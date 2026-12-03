@@ -1,4 +1,3 @@
-1. Laiba Jalil UNI: lj2645
 
 2. Answer to questions: 
 
